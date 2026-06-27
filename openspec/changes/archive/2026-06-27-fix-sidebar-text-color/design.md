@@ -1,0 +1,1 @@
+单行 CSS class 修改：将 `ProvinceList.tsx` 第 54 行的 `text-gray-200` 改为 `text-gray-700 dark:text-gray-200`。

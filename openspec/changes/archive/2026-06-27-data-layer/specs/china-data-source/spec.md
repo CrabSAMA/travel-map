@@ -1,0 +1,33 @@
+## ADDED Requirements
+
+### Requirement: 省份数据查询
+系统 SHALL 提供 `getAllProvinces()` 函数，返回中国全部 31 个省/自治区/直辖市的列表，每项包含 `code` 和 `name` 字段。
+
+#### Scenario: 获取全部省份
+- **WHEN** 调用 `getAllProvinces()`
+- **THEN** 返回 31 个省份对象，包含 `{ code: "11", name: "北京市" }` 等
+
+### Requirement: 城市数据查询
+系统 SHALL 提供 `getCitiesByProvince(provinceCode)` 函数，根据省份代码返回该省下所有城市列表。
+
+#### Scenario: 按省份获取城市
+- **WHEN** 调用 `getCitiesByProvince("11")`
+- **THEN** 返回北京市下所有城市列表，每项包含 `code`、`name`、`provinceCode`
+
+#### Scenario: 无效省份代码
+- **WHEN** 调用 `getCitiesByProvince("invalid")`
+- **THEN** 返回空数组 `[]`
+
+### Requirement: 省份-城市树形结构
+系统 SHALL 提供 `getProvinceTree()` 函数，返回完整的省份-城市树形结构，便于侧边栏直接渲染。
+
+#### Scenario: 获取树形数据
+- **WHEN** 调用 `getProvinceTree()`
+- **THEN** 返回 31 个节点，每个节点包含 `code`、`name`、`cities` 数组，其中台湾省等无下属城市的节点 `cities` 为空数组
+
+### Requirement: TypeScript 类型定义
+系统 SHALL 导出 `Province`、`City`、`ProvinceTreeNode` 等 TypeScript 类型，确保所有消费方获得类型安全的数据。
+
+#### Scenario: 类型导入
+- **WHEN** 组件 `import { Province, City } from '@/data/chinaData'`
+- **THEN** 类型解析成功，编辑器提供智能提示
