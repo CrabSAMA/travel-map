@@ -84,12 +84,16 @@ export default function ProvinceMap({
           type: 'map',
           map: mapName,
           geoIndex: 0,
-          data: cities.map((c) => ({
-            name: c.name,
-            value: visitedData.visitedCities[provinceCode]?.includes(c.code)
-              ? 1
-              : 0,
-          })),
+          data: cities.map((c) => {
+            const isVisited = visitedData.visitedCities[provinceCode]?.includes(c.code)
+            return {
+              name: c.name,
+              value: isVisited ? 1 : 0,
+              itemStyle: {
+                areaColor: isVisited ? VISITED_COLOR : DEFAULT_COLOR,
+              },
+            }
+          }),
         },
       ],
     }
