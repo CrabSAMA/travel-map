@@ -1,2 +1,3 @@
 - [OpenSpec 英文 Header 要求](openspec-english-headers.md) — OpenSpec CLI 工具要求使用英文 header 进行解析和校验，内容可使用中文
 - [所有变更必须走 OpenSpec](openspec-for-all-changes.md) — 包括 Bug 修复在内的所有代码变更都必须走完整 SDD 流程
+- [OpenSpec 验证后再归档](openspec-verify-before-archive.md) — 变更必须用户验证通过后才能 archive，否则污染 spec
