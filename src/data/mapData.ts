@@ -50,7 +50,10 @@ export function getCityCodeByName(
 ): string | undefined {
   const cities = getCitiesByProvince(provinceCode)
   const city = cities.find(
-    (c) => c.name === cityName || c.name === cityName + '市'
+    (c) =>
+      c.name === cityName ||
+      c.name === cityName + '市' ||
+      c.name + '市' === cityName
   )
   return city?.code
 }

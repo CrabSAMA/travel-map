@@ -6,7 +6,6 @@ import { TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { EChartsOption } from 'echarts'
 import { getProvinceGeoJSON, getCityCodeByName } from '../data/mapData'
-import { getCitiesByProvince } from '../data/chinaData'
 import { useVisited } from '../context/VisitedContext'
 import { useTheme } from '../context/ThemeContext'
 
@@ -41,8 +40,6 @@ export default function ProvinceMap({
     if (!echarts.getMap(mapName)) {
       echarts.registerMap(mapName, geoJSON as never)
     }
-
-    const cities = getCitiesByProvince(provinceCode)
 
     return {
       tooltip: {
@@ -84,16 +81,6 @@ export default function ProvinceMap({
           type: 'map',
           map: mapName,
           geoIndex: 0,
-          data: cities.map((c) => {
-            const isVisited = visitedData.visitedCities[provinceCode]?.includes(c.code)
-            return {
-              name: c.name,
-              value: isVisited ? 1 : 0,
-              itemStyle: {
-                areaColor: isVisited ? VISITED_COLOR : DEFAULT_COLOR,
-              },
-            }
-          }),
         },
       ],
     }
@@ -128,6 +115,7 @@ export default function ProvinceMap({
         style={{ width: '100%', height: '100%' }}
         onEvents={onEvents}
         opts={{ renderer: 'canvas' }}
+        notMerge
       />
     </div>
   )
